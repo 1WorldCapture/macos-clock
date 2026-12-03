@@ -1,0 +1,48 @@
+name: WorldClock
+options:
+  bundleIdPrefix: com.oneworldcapture
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+targets:
+  WorldClock:
+    type: application
+    platform: macOS
+    sources: [WorldClock]
+    info:
+      path: WorldClock/Info.plist
+      properties:
+        LSUIElement: true
+        CFBundleDisplayName: World Clock
+        LSApplicationCategoryType: public.app-category.productivity
+        CFBundleLocalizations: [en, zh-Hans, fr, de]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.oneworldcapture.WorldClock
+        PRODUCT_NAME: World Clock
+        PRODUCT_MODULE_NAME: WorldClock
+  WorldClockTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [WorldClockTests]
+    settings:
+      base:
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/World Clock.app/Contents/MacOS/World Clock"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: WorldClock
+schemes:
+  WorldClock:
+    build:
+      targets:
+        WorldClock: all
+    test:
+      targets: [WorldClockTests]
