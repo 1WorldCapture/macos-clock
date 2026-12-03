@@ -12,6 +12,7 @@ A native macOS menu bar app for people who work with teams in other time zones. 
 - **Always 24-hour time**, so the menu bar never needs AM/PM.
 - **Starts with Singapore, Paris, and New York** on first launch.
 - **Four languages**: English, Simplified Chinese, French, and German. The app follows the system language, or you can pick one in Settings; the switch takes effect immediately.
+- **Launches at login** by default; turn it off in Settings.
 - Daylight saving time is handled automatically by the system time zone database.
 
 ## Requirements
@@ -33,5 +34,5 @@ To keep the app, copy `World Clock.app` to `/Applications`. Builds are ad-hoc si
 ## Usage
 
 - Click the clock in the menu bar to open the list. Click a row to show that time zone in the menu bar.
-- Choose **Settings…** to add, rename, reorder, or remove time zones and to change the language.
+- Choose **Settings…** to add, rename, reorder, or remove time zones, change the language, or turn launch at login on or off.
 - If you use a menu bar manager such as Hidden Bar or Bartender, make sure it does not hide World Clock.

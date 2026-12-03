@@ -7,9 +7,10 @@ World Clock is a native macOS menu bar app (Swift + SwiftUI, `MenuBarExtra`, no 
 - The menu bar shows a single clock (label + time) to save space; the full list lives in the panel.
 - Times are always 24-hour `HH:mm`, independent of the region's 12/24-hour setting. Rows show the zone's local date and weekday, not offsets or "tomorrow/+9h".
 - A fresh install starts with Singapore, Paris, and New York (first one pinned). Defaults are seeded only when nothing was ever saved; an emptied list stays empty.
+- Launch at login (`SMAppService.mainApp`) is on by default: the first launch of a Release build registers it once (`launchAtLoginDefaultApplied`); afterwards only the Settings toggle changes it. Debug builds and the test host never register automatically.
 - The UI is localized from day one in English (source), Simplified Chinese, French, and German, with an in-app language picker that switches live.
 
-There are no third-party dependencies. State is persisted in `UserDefaults` (`clocks` as JSON, `pinnedClockID`, `appLanguage`).
+There are no third-party dependencies. State is persisted in `UserDefaults` (`clocks` as JSON, `pinnedClockID`, `appLanguage`, `launchAtLoginDefaultApplied`).
 
 ## Directory structure
 
@@ -17,7 +18,7 @@ There are no third-party dependencies. State is persisted in `UserDefaults` (`cl
 .
 ├── project.yml              # XcodeGen spec: the source of truth for the Xcode project
 ├── WorldClock/              # App target (module name: WorldClock)
-│   ├── WorldClockApp.swift  # App entry, scenes, menu bar label, AppLanguage
+│   ├── WorldClockApp.swift  # App entry, scenes, menu bar label, AppLanguage, LaunchAtLogin
 │   ├── ClockStore.swift     # Observable model + persistence (ClockItem)
 │   ├── TimeMath.swift       # Time/date/zone-name formatting
 │   ├── MenuContentView.swift

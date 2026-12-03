@@ -12,6 +12,7 @@ Une application native pour la barre des menus de macOS, pensée pour celles et 
 - **Toujours au format 24 heures**, la barre des menus n’a jamais besoin d’AM/PM.
 - **Singapour, Paris et New York** sont présents au premier lancement.
 - **Quatre langues** : anglais, chinois simplifié, français et allemand. L’application suit la langue du système, ou vous en choisissez une dans les Réglages ; le changement est immédiat.
+- **Se lance à l’ouverture de session** par défaut ; désactivable dans les Réglages.
 - L’heure d’été est gérée automatiquement par la base de fuseaux horaires du système.
 
 ## Configuration requise
@@ -33,5 +34,5 @@ Pour garder l’application, copiez `World Clock.app` dans `/Applications`. Les 
 ## Utilisation
 
 - Cliquez sur l’horloge dans la barre des menus pour ouvrir la liste. Cliquez sur une ligne pour afficher ce fuseau horaire dans la barre des menus.
-- Choisissez **Réglages…** pour ajouter, renommer, réorganiser ou supprimer des fuseaux horaires et pour changer de langue.
+- Choisissez **Réglages…** pour ajouter, renommer, réorganiser ou supprimer des fuseaux horaires, changer de langue ou activer et désactiver le lancement à l’ouverture de session.
 - Si vous utilisez un gestionnaire de barre des menus comme Hidden Bar ou Bartender, vérifiez qu’il ne masque pas World Clock.

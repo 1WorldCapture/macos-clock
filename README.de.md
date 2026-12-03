@@ -12,6 +12,7 @@ Eine native macOS-App für die Menüleiste – für alle, die mit Teams in ander
 - **Immer 24-Stunden-Format**, die Menüleiste braucht kein AM/PM.
 - **Beim ersten Start mit Singapur, Paris und New York** vorbelegt.
 - **Vier Sprachen**: Englisch, vereinfachtes Chinesisch, Französisch und Deutsch. Die App folgt der Systemsprache, oder du wählst eine Sprache in den Einstellungen; der Wechsel wirkt sofort.
+- **Startet standardmäßig beim Anmelden**; das lässt sich in den Einstellungen abschalten.
 - Sommer- und Winterzeit werden automatisch über die Zeitzonendatenbank des Systems berücksichtigt.
 
 ## Voraussetzungen
@@ -33,5 +34,5 @@ Um die App dauerhaft zu nutzen, kopiere `World Clock.app` nach `/Programme`. Bui
 ## Verwendung
 
 - Klicke auf die Uhr in der Menüleiste, um die Liste zu öffnen. Klicke auf eine Zeile, um diese Zeitzone in der Menüleiste anzuzeigen.
-- Unter **Einstellungen…** kannst du Zeitzonen hinzufügen, umbenennen, sortieren oder entfernen und die Sprache ändern.
+- Unter **Einstellungen…** kannst du Zeitzonen hinzufügen, umbenennen, sortieren oder entfernen, die Sprache ändern und den Start beim Anmelden ein- oder ausschalten.
 - Wenn du einen Menüleisten-Manager wie Hidden Bar oder Bartender verwendest, achte darauf, dass World Clock nicht ausgeblendet wird.

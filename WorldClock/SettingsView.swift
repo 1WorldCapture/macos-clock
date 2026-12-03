@@ -4,18 +4,32 @@ struct SettingsView: View {
     @Environment(ClockStore.self) private var store
     @AppStorage(AppLanguage.storageKey) private var language = ""
     @State private var showingPicker = false
+    @State private var launchAtLogin = LaunchAtLogin.isEnabled
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Picker("Language", selection: $language) {
-                Text("System").tag("")
-                Divider()
-                ForEach(AppLanguage.choices, id: \.code) { choice in
-                    Text(verbatim: choice.name).tag(choice.code)
+            HStack {
+                Picker("Language", selection: $language) {
+                    Text("System").tag("")
+                    Divider()
+                    ForEach(AppLanguage.choices, id: \.code) { choice in
+                        Text(verbatim: choice.name).tag(choice.code)
+                    }
                 }
+                .fixedSize()
+                .onChange(of: language) { AppLanguage.apply(language) }
+
+                Spacer()
+
+                Toggle("Launch at login", isOn: $launchAtLogin)
+                    .onChange(of: launchAtLogin) {
+                        LaunchAtLogin.setEnabled(launchAtLogin)
+                        // Show the real state if the system refused the change.
+                        launchAtLogin = LaunchAtLogin.isEnabled
+                    }
             }
-            .fixedSize()
-            .onChange(of: language) { AppLanguage.apply(language) }
+            // The user may also change it in System Settings › General › Login Items.
+            .onAppear { launchAtLogin = LaunchAtLogin.isEnabled }
 
             if store.clocks.isEmpty {
                 ContentUnavailableView("No clocks yet", systemImage: "globe")

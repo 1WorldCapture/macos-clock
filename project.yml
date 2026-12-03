@@ -21,6 +21,8 @@ targets:
       properties:
         LSUIElement: true
         CFBundleDisplayName: World Clock
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.productivity
         CFBundleLocalizations: [en, zh-Hans, fr, de]
     settings:

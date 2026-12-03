@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 import SwiftUI
 
 @main
@@ -7,6 +8,10 @@ struct WorldClockApp: App {
     @AppStorage(AppLanguage.storageKey) private var language = ""
 
     private var locale: Locale { AppLanguage.locale(for: language) }
+
+    init() {
+        LaunchAtLogin.applyDefault()
+    }
 
     var body: some Scene {
         MenuBarExtra {
@@ -62,6 +67,35 @@ enum AppLanguage {
         } else {
             UserDefaults.standard.set([code], forKey: "AppleLanguages")
         }
+    }
+}
+
+/// Starts the app when the user logs in, through the system login items.
+enum LaunchAtLogin {
+    private static let defaultAppliedKey = "launchAtLoginDefaultApplied"
+
+    static var isEnabled: Bool { SMAppService.mainApp.status == .enabled }
+
+    static func setEnabled(_ enabled: Bool) {
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            NSLog("Launch at login could not be changed: \(error)")
+        }
+    }
+
+    /// Turns launch at login on at the first launch; afterwards the user's choice wins.
+    /// Debug builds (and the test host) skip this so a build folder copy never becomes the login item.
+    static func applyDefault() {
+        #if !DEBUG
+        guard !UserDefaults.standard.bool(forKey: defaultAppliedKey) else { return }
+        UserDefaults.standard.set(true, forKey: defaultAppliedKey)
+        setEnabled(true)
+        #endif
     }
 }
 
